@@ -151,7 +151,7 @@ export function FloatingSectionNav({
         >
           <nav
             aria-label="Section navigation"
-            className="pointer-events-auto max-w-full overflow-hidden rounded-full border border-white/10 bg-[#0d1520]/82 px-2 py-2 shadow-[0_22px_60px_rgba(0,0,0,0.34)] backdrop-blur-xl"
+            className="pointer-events-auto max-w-full overflow-hidden rounded-full border border-rule bg-white/95 px-2 py-2 shadow-[0_22px_60px_rgba(24,44,38,0.07)] backdrop-blur-xl"
           >
             <div className="custom-scroll flex max-w-[calc(100vw-2.5rem)] items-center gap-1 overflow-x-auto scroll-smooth sm:max-w-[calc(100vw-5rem)]">
               {currentItems.map((item) => {
@@ -167,10 +167,10 @@ export function FloatingSectionNav({
                     onClick={(event) => handleNavigate(event, item.id)}
                     aria-current={isActive ? "location" : undefined}
                     className={cn(
-                      "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/55",
+                      "shrink-0 rounded-full px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-forest/55",
                       isActive
-                        ? "bg-cyan-300/14 text-cyan-100 shadow-[inset_0_0_0_1px_rgba(125,211,252,0.18)]"
-                        : "text-[#9aa8bc] hover:bg-white/[0.05] hover:text-[#eef4fb]",
+                        ? "bg-forest/14 text-forest shadow-[inset_0_0_0_1px_rgba(20,102,72,0.18)]"
+                        : "text-muted hover:bg-forest/5 hover:text-ink",
                     )}
                   >
                     {item.label}

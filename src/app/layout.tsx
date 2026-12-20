@@ -18,9 +18,9 @@ const geistMono = Geist_Mono({
 const GA_MEASUREMENT_ID = "G-4E1LJHS74Z";
 
 export const metadata: Metadata = {
-  title: "Bhiman Kumar Baghel | AI Researcher and PhD Student",
+  title: "Bhiman Kumar Baghel | AI Researcher and PhD Candidate",
   description:
-    "Bhiman Kumar Baghel is a PhD student in Computer Science at the University of Pittsburgh working on tool-augmented reasoning, model editing, and reliable language models.",
+    "Bhiman Kumar Baghel is a PhD candidate in Computer Science at the University of Pittsburgh working on tool-augmented reasoning, model editing, and reliable language models.",
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
         strategy="afterInteractive"

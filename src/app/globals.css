@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #0a1016;
-  --foreground: #edf3fb;
+  --background: #fcfbf7;
+  --foreground: #182c26;
 }
 
 @theme inline {
+  --color-ivory: var(--background);
+  --color-ink: var(--foreground);
+  --color-muted: #53605b;
+  --color-rule: #dedfd7;
+  --color-forest: #146648;
+  --color-mint: #e0f1e4;
   --font-display: var(--font-geist-sans), "Helvetica Neue", Arial, sans-serif;
   --color-primary-500: oklch(0.84 0.18 117.33);
   --spacing: 0.25rem;
@@ -24,15 +30,16 @@ body {
 }
 
 ::selection {
-  background: rgba(125, 211, 252, 0.25);
-  color: #f7fbff;
+  background: #b6dfc4;
+  color: var(--foreground);
 }
 
 .custom-scroll::-webkit-scrollbar {
+  height: 6px;
   width: 6px;
 }
 .custom-scroll::-webkit-scrollbar-thumb {
-  background-color: rgba(156, 175, 199, 0.36);
+  background-color: rgba(20, 102, 72, 0.36);
   border-radius: 9999px;
 }
 .custom-scroll::-webkit-scrollbar-track {
@@ -40,5 +47,38 @@ body {
 }
 .custom-scroll {
   scrollbar-width: thin;
-  scrollbar-color: rgba(156, 175, 199, 0.36) transparent;
+  scrollbar-color: rgba(20, 102, 72, 0.36) transparent;
+}
+
+main :is(h1, h2) {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+  letter-spacing: -0.047em;
+  line-height: 1.07;
+}
+
+main .uppercase {
+  font-family: var(--font-geist-mono), monospace;
+  letter-spacing: 0.1em;
+}
+
+.venue-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: var(--color-ivory);
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.venue-badge::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5cc65;
 }

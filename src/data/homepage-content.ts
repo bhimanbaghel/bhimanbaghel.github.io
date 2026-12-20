@@ -27,7 +27,7 @@ export interface RecentHighlightStat {
 export const HERO_CONTENT = {
   eyebrow: "About Me",
   name: "Bhiman Kumar Baghel",
-  role: "PhD Student in Computer Science",
+  role: "PhD Candidate in Computer Science",
   institution: "University of Pittsburgh",
   institutionUrl: "https://www.pitt.edu",
   advisor: "Prof. Xiang (Lorraine) Li",
@@ -94,7 +94,7 @@ export const HERO_ACTIONS: HeroAction[] = [
 ];
 
 export const RECENT_HIGHLIGHT = {
-  venue: "EACL 2027 · Long Paper",
+  venue: "EACL 2027 · Main",
   title:
     "STRIVE: Probing Reasoning Limits in Graded Plausibility Generation and Evaluation",
   authors: [
@@ -116,7 +116,7 @@ export const RECENT_HIGHLIGHT = {
   links: [
     {
       label: "Paper",
-      href: "https://openreview.net/forum?id=s7jxffyCBX",
+      href: "https://arxiv.org/abs/2608.04567",
     },
   ] satisfies RecentHighlightLink[],
 };

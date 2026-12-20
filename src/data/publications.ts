@@ -1,7 +1,6 @@
 export type PublicationCategory =
-  | "Tool-Augmented Reasoning"
+  | "Reasoning"
   | "Mechanistic Interpretability"
-  | "Psycholinguistics"
   | "AI Fairness"
   | "Conversational AI"
   | "AI Creativity";
@@ -26,12 +25,12 @@ export const PUBLICATIONS: Publication[] = [
   {
     title:
       "STRIVE: Probing Reasoning Limits in Graded Plausibility Generation and Evaluation.",
-    link: "https://openreview.net/forum?id=s7jxffyCBX",
+    link: "https://arxiv.org/abs/2608.04567",
     authors:
       "Bhiman Kumar Baghel, Anna Chrabaszcz, Tessa Warren, Michael Walsh Dickey, Haley C Dresang, Xiang Lorraine Li",
     venue: "EACL 2027",
-    format: "Long Paper",
-    category: "Psycholinguistics",
+    format: "Main",
+    category: "Reasoning",
     abstract:
       "STRIVE is an LLM framework for creating and evaluating matched event-plausibility sets for psycholinguistic studies. Across six models and 60 verbs, GPT-5.1 produced high-quality sets only 16.7% of the time with a baseline prompt. A global reasoning scratchpad and evaluator-guided refinement raised that rate to 75.0%. Evaluator-human agreement also improved with greater reasoning effort, though implausible-hard cases remained challenging, where the best evaluator reached 57% accuracy.",
     image: "/publication/strive-plausibility.png",
@@ -46,14 +45,13 @@ export const PUBLICATIONS: Publication[] = [
     authors:
       "Bhiman Kumar Baghel, Fanyou Wu, Suraj Maharjan, Peiran Yao, Srinivasan H. Sengamedu",
     venue: "AACL–IJCNLP 2026",
-    format: "Long Paper",
-    category: "Tool-Augmented Reasoning",
+    format: "Main",
+    category: "Reasoning",
     abstract:
       "GEAR is a training-free framework that learns reusable, compositional rules from tool-use failures through single-pass meta-reasoning and distills them into inference prompts. Across 78 API domains, GEAR+2-shot nearly doubles Qwen3-30B zero-shot accuracy while staying under one second of latency; on Qwen3-4B it also outperforms LoRA SFT, retrieval-augmented prompting, and the ACE context-engineering method at substantially lower cost.",
     image: "/publication/gear-results.png",
     imageAlt:
       "Two charts from the GEAR paper comparing its tool-use accuracy with prompting, LoRA SFT, retrieval, and ACE baselines.",
-    isNew: true,
   },
   {
     title:
@@ -66,7 +64,6 @@ export const PUBLICATIONS: Publication[] = [
     category: "AI Creativity",
     abstract:
       "CreativityPrism introduces a holistic and scalable framework for evaluating large language model creativity across divergent thinking, creative writing, and logical reasoning. It organizes creativity around quality, novelty, and diversity, validates automatic judges against human annotations, and shows across 17 state-of-the-art models that strong performance in one creative dimension or domain rarely generalizes to others.",
-    isNew: true,
     image: "/publication/creativityprism.png",
     imageAlt:
       "Diagram illustrating the CreativityPrism framework.",
