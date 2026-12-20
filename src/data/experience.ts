@@ -18,8 +18,10 @@ export const experienceData: ExperienceItem[] = [
     location: "Seattle, WA, USA",
     logo: "/amazon.png",
     description: [
-      "• Working on enterprise autonomous agents."
-    ]
+      "Designed and built Arbiter end to end. The plug-in meta-agent decides when to resolve clarification requests and handoff errors internally in a multi-agent system or escalate them to a human.",
+      "Post-trained a 4B policy on multiple GPUs using GRPO in verl after prototyping with TRL. Used online and offline RL and a primal-dual setup to reduce human queries by up to 9.1% while maintaining task success.",
+      "Built a trajectory collection pipeline that recorded multi-agent action sequences for Arbiter’s policy training.",
+    ],
   },
   {
     id: 2,
@@ -29,22 +31,23 @@ export const experienceData: ExperienceItem[] = [
     location: "Seattle, WA, USA",
     logo: "/amazon.png",
     description: [
-      "• Worked on making AI agent reasoning more capable and efficient through inference-time rule distillation."
-    ]
+      "Developed GEAR, a training-free framework that extracts compositional rules from agent failures through single-pass meta-reasoning and distills them into inference prompts across 78 API domains.",
+      "Outperformed a state-of-the-art automatic prompt optimization method on Qwen3-4B with a 38.8% relative gain in tool-use step accuracy at 4.1× lower total cost.",
+    ],
   },
   {
     id: 3,
     company: "University of Pittsburgh",
     position: "Graduate Research Assistant",
-    duration: "August 2024 – Present",
-    location: "PA, USA",
+    duration: "August 2024 – September 2025",
+    location: "Pittsburgh, PA, USA",
     logo: "/pitt.png",
     description: [
-      "• Engineered a plug-and-play iterative editing pipeline that enhanced edit-success rate by 38 percentage points over prior SOTA on LLaMA-3/2 and GPT-J, enabling rapid knowledge updates without full-model fine-tuning",
-      "• Developed a Shapley- and cartography-based framework to identify influential training examples, revealing key differences in generalization behavior of LoRA on legal reasoning tasks compared to other tuning methods",
-      "• Conducted a gender-bias audit of GPT-3.5 and BART summaries over 19,579 student reflections; used Jensen–Shannon divergence to reveal a 10% male-topic skew and uncovered under-represented female topics",
-      "• Built a 2,900-meme multimodal dataset; manual audit revealed stereotype bias in 40% of LLaVA and MiniGPT-4 explanations, traced to visual/named-entity stereotypes, and text–image representation imbalance"
-    ]
+      "Engineered a plug-and-play iterative editing pipeline that improved edit success by 38 percentage points over prior state of the art on LLaMA-3/2 and GPT-J without full-model fine-tuning.",
+      "Designed and implemented STRIVE to generate and evaluate event sets for psycholinguistic studies. Test-time reasoning and evaluator feedback increased GPT-5.1’s rate of high-quality event sets 4.5×.",
+      "Built STRIVE’s LLM judge and validated it via human agreement and the alternative annotator test.",
+      "Audited GPT-3.5 and BART summaries over 19,579 student reflections, using Jensen–Shannon divergence to reveal a 10% male-topic skew and under-represented female topics.",
+    ],
   },
   {
     id: 4,
@@ -54,10 +57,9 @@ export const experienceData: ExperienceItem[] = [
     location: "Bangalore, India",
     logo: "/samsung.png",
     description: [
-      "• Spearheaded CoSMIC, a BERT-based multi-intent NLU engine for SmartThings; shipped to 100M+ devices, reaching 96% intent accuracy and cutting live NLU errors by 67%",
-      "• Localized and scaled CoSMIC for the Korean market, mentoring a cross-site team and re-engineering tokenization to lift intent-slot F₁ by 25%",
-      "• Architected production conversational-AI models (intent, slot, OOD) that raised multi-intent F₁ from 87% → 92% and achieved 90% OOD recall across all public benchmarks"
-    ]
+      "Spearheaded CoSMIC, a BERT-based multi-intent NLU engine shipped to 100M+ SmartThings devices; achieved 96% intent accuracy and reduced live NLU errors by 67%.",
+      "Re-engineered Korean tokenization, improving intent-slot F1 by 25%. Led cross-site localization and architected production models for intent, slot, and out-of-domain detection.",
+    ],
   },
   {
     id: 5,
@@ -67,7 +69,7 @@ export const experienceData: ExperienceItem[] = [
     location: "Bangalore, India",
     logo: "/ibm.png",
     description: [
-      "• Prototyped an LSTM-based anomaly-prediction engine that monitors 33 infrastructure health metrics and launches auto-remediation scripts, forecasting critical failures with 97% precision"
-    ]
-  }
-]; 
+      "• Prototyped an LSTM-based anomaly-prediction engine that monitors 33 infrastructure health metrics and launches auto-remediation scripts, forecasting critical failures with 97% precision",
+    ],
+  },
+];

@@ -2,15 +2,8 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import {
-  IconArrowUpRight,
-  IconBrandGithub,
-  IconBrandLinkedin,
-  IconFileCv,
-  IconMail,
-  IconSchool,
-  IconSparkles,
-} from "@tabler/icons-react";
+import { ArrowUpRight, Github, Linkedin, Mail, GraduationCap } from "lucide-react";
+import { IconFileCv } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import {
   HERO_ACTIONS,
@@ -28,7 +21,7 @@ import { IndustryInnovationList } from "@/components/ui/industry-innovation-list
 import { FloatingSectionNav } from "@/components/ui/floating-section-nav";
 
 const panelClass =
-  "relative overflow-hidden rounded-[30px] border border-white/8 bg-white/[0.035] shadow-[0_30px_120px_rgba(0,0,0,0.35)] backdrop-blur-xl";
+  "relative overflow-hidden rounded-[30px] border border-rule bg-white/60 shadow-[0_30px_120px_rgba(24,44,38,0.07)] backdrop-blur-xl";
 const SECTION_NAV_ITEMS = [
   { id: "about", label: "About" },
   { id: "news", label: "News" },
@@ -51,13 +44,13 @@ function ActionIcon({ kind }: { kind: HeroAction["kind"] }) {
     case "cv":
       return <IconFileCv className="h-4 w-4" />;
     case "scholar":
-      return <IconSchool className="h-4 w-4" />;
+      return <GraduationCap className="h-4 w-4" />;
     case "email":
-      return <IconMail className="h-4 w-4" />;
+      return <Mail className="h-4 w-4" />;
     case "github":
-      return <IconBrandGithub className="h-4 w-4" />;
+      return <Github className="h-4 w-4" />;
     case "linkedin":
-      return <IconBrandLinkedin className="h-4 w-4" />;
+      return <Linkedin className="h-4 w-4" />;
     default:
       return null;
   }
@@ -89,16 +82,16 @@ function SectionShell({
     >
       <div className="mb-5 space-y-3">
         {eyebrow && (
-          <p className="text-[0.68rem] uppercase tracking-[0.28em] text-[#7b8aa0]">
+          <p className="text-[0.68rem] uppercase tracking-[0.28em] text-muted">
             {eyebrow}
           </p>
         )}
         <div className="space-y-2">
-          <h2 className="text-xl font-semibold tracking-[-0.03em] text-[#f5f8fb] sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-[-0.03em] text-ink sm:text-2xl">
             {title}
           </h2>
           {description && (
-            <p className="max-w-2xl text-sm leading-relaxed text-[#a8b5c7]">
+            <p className="max-w-2xl text-sm leading-relaxed text-muted">
               {description}
             </p>
           )}
@@ -113,27 +106,27 @@ function PortraitMotif() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
       <motion.div
-        className="absolute -right-12 -top-8 h-40 w-40 rounded-full border border-cyan-300/15"
+        className="absolute -right-12 -top-8 h-40 w-40 rounded-full border border-forest/15"
         animate={{ y: [0, -10, 0], rotate: [0, 8, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute left-3 top-10 h-24 w-24 rounded-full border border-lime-300/15"
+        className="absolute left-3 top-10 h-24 w-24 rounded-full border border-forest/15"
         animate={{ y: [0, 8, 0], x: [0, 4, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute -bottom-8 left-10 h-28 w-28 rounded-full bg-lime-300/10 blur-3xl"
+        className="absolute -bottom-8 left-10 h-28 w-28 rounded-full bg-forest/10 blur-3xl"
         animate={{ scale: [1, 1.08, 1] }}
         transition={{ duration: 11, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
-        className="absolute right-8 top-20 h-32 w-32 rounded-full bg-cyan-300/10 blur-3xl"
+        className="absolute right-8 top-20 h-32 w-32 rounded-full bg-forest/10 blur-3xl"
         animate={{ scale: [1, 1.06, 1], y: [0, -8, 0] }}
         transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
       />
       <svg
-        className="absolute inset-0 h-full w-full text-white/10"
+        className="absolute inset-0 h-full w-full text-forest/15"
         viewBox="0 0 420 420"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -152,10 +145,10 @@ function PortraitMotif() {
           strokeLinecap="round"
           strokeDasharray="6 12"
         />
-        <circle cx="100" cy="88" r="4" fill="rgba(154, 230, 180, 0.85)" />
-        <circle cx="305" cy="137" r="4" fill="rgba(125, 211, 252, 0.85)" />
-        <circle cx="66" cy="286" r="4" fill="rgba(125, 211, 252, 0.85)" />
-        <circle cx="326" cy="112" r="4" fill="rgba(154, 230, 180, 0.85)" />
+        <circle cx="100" cy="88" r="4" fill="var(--color-forest)" />
+        <circle cx="305" cy="137" r="4" fill="var(--color-forest)" />
+        <circle cx="66" cy="286" r="4" fill="var(--color-forest)" />
+        <circle cx="326" cy="112" r="4" fill="var(--color-forest)" />
       </svg>
     </div>
   );
@@ -163,7 +156,7 @@ function PortraitMotif() {
 
 function MiniPortrait() {
   return (
-    <div className="relative h-28 w-28 overflow-hidden rounded-[28px] border border-white/10 bg-[#10161f] sm:h-32 sm:w-32">
+    <div className="relative h-28 w-28 overflow-hidden rounded-[28px] border border-rule bg-white sm:h-32 sm:w-32">
       <PortraitMotif />
       <Image
         src="/bkb.png"
@@ -186,7 +179,12 @@ function HeroActionLink({ action }: { action: HeroAction }) {
       href={action.href}
       target={opensNewTab ? "_blank" : undefined}
       rel={opensNewTab ? "noopener noreferrer" : undefined}
-      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-sm font-medium text-[#edf3fb] transition-colors hover:border-cyan-300/25 hover:bg-cyan-300/10 hover:text-cyan-100"
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full border px-3 py-2 text-sm font-medium transition-colors",
+        action.kind === "cv"
+          ? "border-forest bg-forest text-white hover:bg-ink"
+          : "border-rule bg-white text-ink hover:border-forest hover:text-ink",
+      )}
     >
       <ActionIcon kind={action.kind} />
       <span>{action.label}</span>
@@ -196,10 +194,10 @@ function HeroActionLink({ action }: { action: HeroAction }) {
 
 function HighlightLinkIcon({ label }: { label: string }) {
   if (label === "GitHub") {
-    return <IconBrandGithub className="h-3.5 w-3.5" />;
+    return <Github className="h-3.5 w-3.5" />;
   }
 
-  return <IconArrowUpRight className="h-3.5 w-3.5" />;
+  return <ArrowUpRight className="h-3.5 w-3.5" />;
 }
 
 function SummarySegment({ segment }: { segment: HeroSummarySegment }) {
@@ -209,8 +207,8 @@ function SummarySegment({ segment }: { segment: HeroSummarySegment }) {
 
   const accentClass =
     segment.accent === "cyan"
-      ? "font-medium text-cyan-100"
-      : "font-medium text-lime-100";
+      ? "font-medium text-forest"
+      : "font-medium text-forest";
 
   return <span className={accentClass}>{segment.text}</span>;
 }
@@ -268,16 +266,16 @@ function ResearchHighlightCard() {
     <SectionShell
       eyebrow="Research Highlight"
       title={RECENT_HIGHLIGHT.title}
-      className="h-full bg-[linear-gradient(180deg,rgba(34,48,64,0.42),rgba(17,24,34,0.88))]"
+      className="h-full bg-mint"
     >
       <div className="flex flex-col gap-5">
-        <p className="text-sm leading-relaxed text-[#b4c0d1]">
+        <p className="text-sm leading-relaxed text-muted">
           {RECENT_HIGHLIGHT.authors.map((author, index) => (
             <span key={author}>
               {index > 0 ? ", " : ""}
               <span
                 className={
-                  author === HERO_CONTENT.name ? "font-semibold text-[#f4f8fc]" : undefined
+                  author === HERO_CONTENT.name ? "font-semibold text-ink" : undefined
                 }
               >
                 {author}
@@ -286,8 +284,7 @@ function ResearchHighlightCard() {
           ))}
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/20 bg-cyan-300/10 px-3 py-1 text-[0.72rem] uppercase tracking-[0.24em] text-cyan-100">
-            <IconSparkles className="h-3.5 w-3.5" />
+          <div className="venue-badge uppercase">
             {RECENT_HIGHLIGHT.venue}
           </div>
           {RECENT_HIGHLIGHT.links.map((link) => (
@@ -296,7 +293,7 @@ function ResearchHighlightCard() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-2 text-xs font-medium text-[#edf3fb] transition-colors hover:border-cyan-300/30 hover:bg-cyan-300/10 hover:text-cyan-100"
+              className="inline-flex items-center gap-2 rounded-full border border-rule bg-forest/5 px-3 py-2 text-xs font-medium text-ink transition-colors hover:border-forest/30 hover:bg-forest/10 hover:text-ink"
             >
               <HighlightLinkIcon label={link.label} />
               {link.label}
@@ -307,18 +304,18 @@ function ResearchHighlightCard() {
           {RECENT_HIGHLIGHT.stats.map((stat) => (
             <div
               key={stat.label}
-              className="rounded-[18px] border border-white/8 bg-[#0c1219]/70 px-3 py-3"
+              className="rounded-[18px] border border-rule bg-ivory px-3 py-3"
             >
-              <p className="text-lg font-semibold tracking-[-0.03em] text-cyan-100">
+              <p className="text-lg font-semibold tracking-[-0.03em] text-forest">
                 {stat.value}
               </p>
-              <p className="mt-1 text-[0.64rem] uppercase leading-relaxed tracking-[0.14em] text-[#7f90a7]">
+              <p className="mt-1 text-[0.64rem] uppercase leading-relaxed tracking-[0.14em] text-muted">
                 {stat.label}
               </p>
             </div>
           ))}
         </div>
-        <div className="overflow-hidden rounded-[24px] border border-white/10 bg-white">
+        <div className="overflow-hidden rounded-[24px] border border-rule bg-white">
           <Image
             src={RECENT_HIGHLIGHT.image}
             alt={RECENT_HIGHLIGHT.imageAlt}
@@ -336,11 +333,6 @@ function ResearchHighlightCard() {
 export function EditorialHomepage() {
   return (
     <main className="relative min-h-screen overflow-hidden">
-      <div className="pointer-events-none absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(52,211,153,0.14),transparent_32%),radial-gradient(circle_at_80%_0%,rgba(103,232,249,0.12),transparent_28%),linear-gradient(180deg,#091018_0%,#0d131b_42%,#0a1016_100%)]" />
-        <div className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(rgba(255,255,255,0.7)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.7)_1px,transparent_1px)] [background-size:120px_120px]" />
-      </div>
-
       <div className="relative mx-auto max-w-[1560px] px-4 pb-24 pt-6 sm:px-6 sm:pb-28 sm:pt-10 lg:px-10 lg:pb-32 lg:pt-12">
         <motion.section
           id="about"
@@ -350,25 +342,25 @@ export function EditorialHomepage() {
           className="grid scroll-mt-6 items-stretch gap-6 sm:scroll-mt-8 xl:grid-cols-[minmax(0,1.58fr)_minmax(360px,0.98fr)]"
         >
           <div className={cn(panelClass, "h-full p-6 sm:p-8 lg:p-10")}>
-            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-300/35 to-transparent" />
+            <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-forest/35 to-transparent" />
             <div className="space-y-8">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                 <div className="space-y-4">
-                  <p className="text-[0.7rem] uppercase tracking-[0.3em] text-[#7f90a7]">
+                  <p className="text-[0.7rem] uppercase tracking-[0.3em] text-muted">
                     {HERO_CONTENT.eyebrow}
                   </p>
                   <div className="space-y-3">
-                    <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.05em] text-[#f7fbff] sm:text-5xl lg:text-[4.25rem] lg:leading-[0.96]">
+                    <h1 className="max-w-4xl text-4xl font-semibold tracking-[-0.05em] text-ink sm:text-5xl lg:text-[4.25rem] lg:leading-[0.96]">
                       {HERO_CONTENT.name}
                     </h1>
-                    <div className="space-y-1 text-base text-[#c2cddd] sm:text-lg">
+                    <div className="space-y-1 text-base text-ink sm:text-lg">
                       <p>
                         {HERO_CONTENT.role},{" "}
                         <a
                           href={HERO_CONTENT.institutionUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-cyan-100 underline decoration-cyan-300/25 underline-offset-4 transition-colors hover:text-cyan-50"
+                          className="text-forest underline decoration-forest/25 underline-offset-4 transition-colors hover:text-ink"
                         >
                           {HERO_CONTENT.institution}
                         </a>
@@ -379,7 +371,7 @@ export function EditorialHomepage() {
                           href={HERO_CONTENT.advisorUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-lime-100 underline decoration-lime-300/20 underline-offset-4 transition-colors hover:text-lime-50"
+                          className="text-forest underline decoration-forest/20 underline-offset-4 transition-colors hover:text-ink"
                         >
                           {HERO_CONTENT.advisor}
                         </a>
@@ -392,7 +384,7 @@ export function EditorialHomepage() {
                 </div>
               </div>
 
-              <div className="max-w-3xl space-y-4 text-base leading-relaxed text-[#aab8cb] sm:text-[1.05rem]">
+              <div className="max-w-3xl space-y-4 text-base leading-relaxed text-muted sm:text-[1.05rem]">
                 {HERO_CONTENT.summary.map((paragraph, index) => {
                   const paragraphKey = paragraph.segments
                     .map((segment) => segment.text)
@@ -458,9 +450,7 @@ export function EditorialHomepage() {
           >
             <SectionShell
               id="news"
-              eyebrow="Live Timeline"
               title="News"
-              description="Conference presentations, milestones, and recent updates."
             >
               <NewsList />
             </SectionShell>
@@ -473,9 +463,7 @@ export function EditorialHomepage() {
           >
             <SectionShell
               id="publications"
-              eyebrow="Primary Research Record"
               title="Publications"
-              description="Peer-reviewed work and archival publications spanning tool-augmented reasoning, mechanistic interpretability, psycholinguistics, AI fairness, conversational AI, and AI creativity."
               className="p-5 sm:p-7"
             >
               <PublicationList />
@@ -494,9 +482,7 @@ export function EditorialHomepage() {
             >
               <SectionShell
                 id="experience"
-                eyebrow="Research and Industry"
                 title="Experience"
-                description="Recent work across academia and industry, with emphasis on research contributions, systems impact, and model behavior."
               >
                 <ExperienceList />
               </SectionShell>
@@ -510,7 +496,6 @@ export function EditorialHomepage() {
             >
               <SectionShell
                 id="education"
-                eyebrow="Academic Background"
                 title="Education"
                 description="Training, degrees, and academic mentorship across institutions."
               >
@@ -530,9 +515,7 @@ export function EditorialHomepage() {
             >
               <SectionShell
                 id="patents"
-                eyebrow="Applied AI"
                 title="Patents"
-                description="Patent work and production-facing research connected to conversational AI, IoT, and personalization."
               >
                 <IndustryInnovationList />
               </SectionShell>
@@ -545,9 +528,7 @@ export function EditorialHomepage() {
             >
               <SectionShell
                 id="honors"
-                eyebrow="Recognition"
                 title="Honors"
-                description="Selected awards and recognitions across research and industry."
               >
                 <HonorsList />
               </SectionShell>

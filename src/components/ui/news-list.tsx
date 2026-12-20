@@ -27,7 +27,7 @@ export const NewsList = () => {
       className="max-h-[26rem] overflow-y-auto pt-3 pr-2 custom-scroll"
     >
       <div className="relative flex flex-col gap-4 pl-9">
-        <div className="absolute bottom-0 left-3 top-0 w-1 bg-gradient-to-b from-cyan-300/20 via-white/12 to-transparent" />
+        <div className="absolute bottom-0 left-3 top-0 w-1 bg-gradient-to-b from-forest/20 via-forest/12 to-transparent" />
 
         {NEWS.map((item, index) => (
           <motion.div
@@ -37,16 +37,16 @@ export const NewsList = () => {
             transition={{ duration: 0.22, delay: index * 0.03 }}
             className="relative"
           >
-            <div className="absolute left-[-1.95rem] top-0 h-[1.125rem] w-[1.125rem] rounded-full border border-cyan-200/40 bg-cyan-300/80 ring-4 ring-cyan-300/12" />
+            <div className="absolute left-[-1.95rem] top-0 h-[1.125rem] w-[1.125rem] rounded-full border border-forest/40 bg-forest/80 ring-4 ring-forest/12" />
             <div className="space-y-2">
-              <p className="text-[0.72rem] uppercase tracking-[0.24em] text-[#76859c]">
+              <p className="text-[0.72rem] uppercase tracking-[0.24em] text-muted">
                 {item.date}
               </p>
               <p
                 className={
                   item.links?.length
-                    ? "text-base leading-relaxed text-[#edf3fb]"
-                    : "text-base leading-relaxed text-[#d4ddea]"
+                    ? "text-base leading-relaxed text-ink"
+                    : "text-base leading-relaxed text-ink"
                 }
               >
                 {item.text}
@@ -59,7 +59,7 @@ export const NewsList = () => {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-[#edf3fb] transition-colors hover:border-cyan-300/30 hover:bg-cyan-300/10 hover:text-cyan-100"
+                      className="inline-flex items-center gap-2 rounded-full border border-rule bg-forest/5 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-forest/30 hover:bg-forest/10 hover:text-ink"
                     >
                       {link.label}
                       <IconArrowUpRight className="h-3.5 w-3.5" />
