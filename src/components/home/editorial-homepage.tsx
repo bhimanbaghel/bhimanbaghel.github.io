@@ -3,7 +3,6 @@
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Github, Linkedin, Mail, GraduationCap } from "lucide-react";
-import { IconFileCv } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import {
   HERO_ACTIONS,
@@ -40,20 +39,24 @@ const DESKTOP_SECTION_NAV_ITEMS = [
 ] as const;
 
 function ActionIcon({ kind }: { kind: HeroAction["kind"] }) {
-  switch (kind) {
-    case "cv":
-      return <IconFileCv className="h-4 w-4" />;
-    case "scholar":
-      return <GraduationCap className="h-4 w-4" />;
-    case "email":
-      return <Mail className="h-4 w-4" />;
-    case "github":
-      return <Github className="h-4 w-4" />;
-    case "linkedin":
-      return <Linkedin className="h-4 w-4" />;
-    default:
-      return null;
+  if (kind === "linkedin") return <Linkedin size={20} aria-hidden="true" />;
+
+  if (kind === "cv") {
+    return (
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 2h12l6 6v14H3z M15 2v6h6" />
+        <path d="M10 12a2 2 0 0 0-3 1.7v2.6a2 2 0 0 0 3 1.7M13 12l2 6 2-6" />
+      </svg>
+    );
   }
+
+  const Icon = { scholar: GraduationCap, email: Mail, github: Github }[kind];
+  return (
+    <span aria-hidden="true" className="relative inline-grid size-5 shrink-0 place-items-center">
+      <Icon size={17} strokeWidth={6} />
+      <Icon size={17} className="absolute text-white" strokeWidth={2} />
+    </span>
+  );
 }
 
 function SectionShell({
